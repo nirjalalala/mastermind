@@ -102,3 +102,19 @@ a.button {
   text-decoration: none;
 }
 a.button:hover { background: #2980b9; }
+
+/* --- Per-position feedback for computer guesses (setter mode) --- */
+/* These override the default peg border to give visual position feedback. */
+.result-exact { border: 3px solid #155724; box-shadow: 0 0 0 2px #155724; }
+.result-color { border: 3px dashed #856404; }
+.result-miss  { opacity: 0.45; }
+
+/* --- Role selection cards on the new-game page --- */
+.role-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.role-card h2 { margin-top: 0; }

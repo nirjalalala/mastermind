@@ -661,3 +661,827 @@ GameTest: test_starts_with_playing_status
   [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:25:07.253603"], ["updated_at", "2026-06-17 13:25:07.253603"]]
   [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
   [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[35m (2.8ms)[0m  [1m[35mDROP TABLE IF EXISTS "games"[0m
+  [1m[35m (4.3ms)[0m  [1m[35mCREATE TABLE "games" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "secret_code" varchar, "guesses" text, "status" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, "role" varchar DEFAULT 'guesser' NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20260617133619)[0m
+  [1m[35m (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20260617130746);[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'test', '2026-06-17 13:40:54.181855', '2026-06-17 13:40:54.181858') RETURNING "key"[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '9695014d7638a475d6e5f05e0fab6a1646201700', '2026-06-17 13:40:54.185505', '2026-06-17 13:40:54.185507') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35mSQL (4.4ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.2ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mFixtures Load (0.4ms)[0m  [1m[31mDELETE FROM "games";
+INSERT INTO "games" ("id", "secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (980190962, 'MyString', 'MyText', 'MyString', '2026-06-17 13:40:54.297557', '2026-06-17 13:40:54.297557', 'guesser'), (298486374, 'MyString', 'MyText', 'MyString', '2026-06-17 13:40:54.297557', '2026-06-17 13:40:54.297557', 'guesser')[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[36mTRANSACTION (4.0ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_key_check[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------
+CodeTest: test_valid_with_duplicate_colors
+------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------
+CodeTest: test_no_double_counting_of_color_matches
+--------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------
+CodeTest: test_score_detailed:_all_miss
+---------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------
+CodeTest: test_one_exact_match
+------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------
+CodeTest: test_all_four_exact
+-----------------------------
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+CodeTest: test_mix_of_exact_and_color
+-------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+CodeTest: test_zero_exact,_zero_color
+-------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------
+CodeTest: test_round-trips_through_string_serialization
+-------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------
+CodeTest: test_score_detailed_result_counts_match_aggregate_score
+-----------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------
+CodeTest: test_score_detailed:_all_exact
+----------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------
+CodeTest: test_score_detailed:_mix_of_exact,_color,_miss
+--------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------
+CodeTest: test_random_produces_a_valid_code
+-------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------
+CodeTest: test_invalid_when_fewer_than_4_pegs
+---------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------
+CodeTest: test_one_color_match,_no_exact
+----------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------
+CodeTest: test_no_double_counting_when_secret_has_duplicates
+------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------
+CodeTest: test_invalid_when_unknown_color_name
+----------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------
+CodeTest: test_valid_when_4_known_colors
+----------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------
+ComputerPlayerTest: test_subsequent_guess_is_still_a_valid_code
+---------------------------------------------------------------
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------
+ComputerPlayerTest: test_carries_color-match_colors_forward
+-----------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------
+ComputerPlayerTest: test_locks_exact_positions_from_previous_guess
+------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------
+ComputerPlayerTest: test_first_guess_is_a_valid_code
+----------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------
+GamesControllerTest: test_PATCH_/games/:id_with_invalid_guess_re-renders_board
+------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (1.9ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.478940"], ["updated_at", "2026-06-17 13:40:54.478940"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/games/980190963" for 127.0.0.1 at 2026-06-17 19:25:54 +0545
+Processing by GamesController#update as HTML
+  Parameters: {"guess" => {"peg_0" => "notacolor", "peg_1" => "green", "peg_2" => "blue", "peg_3" => "yellow"}, "id" => "980190963"}
+  [1m[36mGame Load (1.6ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering games/show.html.erb within layouts/application
+  Rendered games/show.html.erb within layouts/application (Duration: 3.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.9ms | GC: 0.0ms)
+Completed 422 Unprocessable Content in 48ms (Views: 23.3ms | ActiveRecord: 1.6ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------
+GamesControllerTest: test_GET_/games/:id_returns_200
+----------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.697099"], ["updated_at", "2026-06-17 13:40:54.697099"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/games/980190963" for 127.0.0.1 at 2026-06-17 19:25:54 +0545
+Processing by GamesController#show as HTML
+  Parameters: {"id" => "980190963"}
+  [1m[36mGame Load (0.2ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering games/show.html.erb within layouts/application
+  Rendered games/show.html.erb within layouts/application (Duration: 4.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.8ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 5.1ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+GamesControllerTest: test_POST_/games_with_role=setter_and_valid_code_creates_a_game
+------------------------------------------------------------------------------------
+  [1m[36mGame Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+Started POST "/games" for 127.0.0.1 at 2026-06-17 19:25:54 +0545
+Processing by GamesController#create as HTML
+  Parameters: {"role" => "setter", "secret" => "[FILTERED]"}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.716442"], ["updated_at", "2026-06-17 13:40:54.716442"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/games/980190963
+Completed 302 Found in 12ms (ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mGame Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" ORDER BY "games"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mCACHE Game Load (0.3ms)[0m  [1m[34mSELECT "games".* FROM "games" ORDER BY "games"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mCACHE Game Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" ORDER BY "games"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------------------------
+GamesControllerTest: test_PATCH_/games/:id_with_valid_guess_redirects_back_to_board
+-----------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.731611"], ["updated_at", "2026-06-17 13:40:54.731611"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/games/980190963" for 127.0.0.1 at 2026-06-17 19:25:54 +0545
+Processing by GamesController#update as HTML
+  Parameters: {"guess" => {"peg_0" => "red", "peg_1" => "green", "peg_2" => "blue", "peg_3" => "yellow"}, "id" => "980190963"}
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.2ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"green\",\"blue\",\"yellow\"],\"exact\":0,\"color\":1}]"], ["updated_at", "2026-06-17 13:40:54.736214"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/games/980190963
+Completed 302 Found in 10ms (ActiveRecord: 0.3ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------
+GamesControllerTest: test_GET_/games/new_returns_200
+----------------------------------------------------
+Started GET "/games/new" for 127.0.0.1 at 2026-06-17 19:25:54 +0545
+Processing by GamesController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering games/new.html.erb within layouts/application
+  Rendered games/new.html.erb within layouts/application (Duration: 3.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.2ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 4.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------
+GamesControllerTest: test_PATCH_/games/:id_on_setter_game_triggers_computer_guess
+---------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.753865"], ["updated_at", "2026-06-17 13:40:54.753865"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/games/980190963" for 127.0.0.1 at 2026-06-17 19:25:54 +0545
+Processing by GamesController#update as HTML
+  Parameters: {"id" => "980190963"}
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"green\",\"yellow\",\"purple\",\"orange\"],\"exact\":0,\"color\":2,\"result\":[\"color\",\"color\",\"miss\",\"miss\"]}]"], ["updated_at", "2026-06-17 13:40:54.756892"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/games/980190963
+Completed 302 Found in 7ms (ActiveRecord: 0.3ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------------------
+GamesControllerTest: test_POST_/games_with_role=setter_and_invalid_code_redirects_back_to_new
+---------------------------------------------------------------------------------------------
+  [1m[36mGame Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+Started POST "/games" for 127.0.0.1 at 2026-06-17 19:25:54 +0545
+Processing by GamesController#create as HTML
+  Parameters: {"role" => "setter", "secret" => "[FILTERED]"}
+Redirected to http://www.example.com/games/new
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mCACHE Game Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+GamesControllerTest: test_POST_/games_with_role=guesser_creates_a_game_and_redirects
+------------------------------------------------------------------------------------
+  [1m[36mGame Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+Started POST "/games" for 127.0.0.1 at 2026-06-17 19:25:54 +0545
+Processing by GamesController#create as HTML
+  Parameters: {"role" => "guesser"}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.772666"], ["updated_at", "2026-06-17 13:40:54.772666"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/games/980190963
+Completed 302 Found in 2ms (ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mGame Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+  [1m[36mGame Load (0.0ms)[0m  [1m[34mSELECT "games".* FROM "games" ORDER BY "games"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mCACHE Game Load (0.0ms)[0m  [1m[34mSELECT "games".* FROM "games" ORDER BY "games"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------
+GameTest: test_status_becomes_lost_after_12_wrong_guesses
+---------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.779408"], ["updated_at", "2026-06-17 13:40:54.779408"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.2ms)[0m  [1m[33mUPDATE "games" SET "secret_code" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["secret_code", "[FILTERED]"], ["updated_at", "2026-06-17 13:40:54.781080"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.2ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.795193"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.801585"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.2ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.804098"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.805841"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.806588"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.807381"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.808736"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.809644"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.811279"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.812084"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.813403"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "status" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["status", "lost"], ["updated_at", "2026-06-17 13:40:54.816601"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------
+GameTest: test_records_a_guess_after_submission
+-----------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.3ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.820520"], ["updated_at", "2026-06-17 13:40:54.820520"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.823219"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------
+GameTest: test_submit_guess_returns_feedback_hash
+-------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.824678"], ["updated_at", "2026-06-17 13:40:54.824678"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:40:54.827197"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------
+GameTest: test_setter_game_accepts_a_human-provided_secret_code
+---------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.828522"], ["updated_at", "2026-06-17 13:40:54.828522"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.829358"], ["updated_at", "2026-06-17 13:40:54.829358"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------
+GameTest: test_starts_with_playing_status
+-----------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.830574"], ["updated_at", "2026-06-17 13:40:54.830574"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------------
+GameTest: test_computer_turn!_adds_one_guess_to_a_setter_game
+-------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.4ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.832580"], ["updated_at", "2026-06-17 13:40:54.832580"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.834672"], ["updated_at", "2026-06-17 13:40:54.834672"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"orange\",\"blue\",\"blue\",\"blue\"],\"exact\":1,\"color\":0,\"result\":[\"miss\",\"miss\",\"exact\",\"miss\"]}]"], ["updated_at", "2026-06-17 13:40:54.837361"], ["id", 980190964]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------
+GameTest: test_status_becomes_won_when_guess_matches_secret
+-----------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.838643"], ["updated_at", "2026-06-17 13:40:54.838643"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "status" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"yellow\",\"red\",\"red\",\"purple\"],\"exact\":4,\"color\":0}]"], ["status", "won"], ["updated_at", "2026-06-17 13:40:54.839243"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------
+GameTest: test_computer_turn!_stores_detailed_per-position_result
+-----------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.840312"], ["updated_at", "2026-06-17 13:40:54.840312"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.841455"], ["updated_at", "2026-06-17 13:40:54.841455"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"blue\",\"red\",\"blue\",\"purple\"],\"exact\":1,\"color\":1,\"result\":[\"miss\",\"color\",\"exact\",\"miss\"]}]"], ["updated_at", "2026-06-17 13:40:54.842701"], ["id", 980190964]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+GameTest: test_starts_with_no_guesses
+-------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.843882"], ["updated_at", "2026-06-17 13:40:54.843882"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------
+GameTest: test_setter_game_is_won_when_computer_guesses_correctly
+-----------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.846018"], ["updated_at", "2026-06-17 13:40:54.846018"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.849412"], ["updated_at", "2026-06-17 13:40:54.849412"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------
+GameTest: test_guesser_game_auto-generates_a_valid_secret_code
+--------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:40:54.853857"], ["updated_at", "2026-06-17 13:40:54.853857"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (2.8ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35mSQL (7.4ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.3ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mFixtures Load (0.4ms)[0m  [1m[31mDELETE FROM "games";
+INSERT INTO "games" ("id", "secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (980190962, 'MyString', 'MyText', 'MyString', '2026-06-17 13:42:28.313881', '2026-06-17 13:42:28.313881', 'guesser'), (298486374, 'MyString', 'MyText', 'MyString', '2026-06-17 13:42:28.313881', '2026-06-17 13:42:28.313881', 'guesser')[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.4ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[36mTRANSACTION (5.0ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_key_check[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------
+GameTest: test_setter_game_is_won_when_computer_guesses_correctly
+-----------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.3ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.354463"], ["updated_at", "2026-06-17 13:42:28.354463"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.4ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.363456"], ["updated_at", "2026-06-17 13:42:28.363456"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (4.8ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "status" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"green\",\"blue\",\"yellow\"],\"exact\":4,\"color\":0,\"result\":[\"exact\",\"exact\",\"exact\",\"exact\"]}]"], ["status", "won"], ["updated_at", "2026-06-17 13:42:28.385790"], ["id", 980190964]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------------
+GameTest: test_computer_turn!_adds_one_guess_to_a_setter_game
+-------------------------------------------------------------
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.5ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.430330"], ["updated_at", "2026-06-17 13:42:28.430330"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.4ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.440230"], ["updated_at", "2026-06-17 13:42:28.440230"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.9ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"yellow\",\"blue\",\"purple\",\"yellow\"],\"exact\":1,\"color\":1,\"result\":[\"miss\",\"color\",\"miss\",\"exact\"]}]"], ["updated_at", "2026-06-17 13:42:28.443631"], ["id", 980190964]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------
+GameTest: test_starts_with_playing_status
+-----------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.452759"], ["updated_at", "2026-06-17 13:42:28.452759"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------
+GameTest: test_records_a_guess_after_submission
+-----------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.457754"], ["updated_at", "2026-06-17 13:42:28.457754"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":1,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.459478"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------
+GameTest: test_setter_game_accepts_a_human-provided_secret_code
+---------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.466324"], ["updated_at", "2026-06-17 13:42:28.466324"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.468767"], ["updated_at", "2026-06-17 13:42:28.468767"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------
+GameTest: test_status_becomes_won_when_guess_matches_secret
+-----------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.470188"], ["updated_at", "2026-06-17 13:42:28.470188"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "status" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"orange\",\"red\",\"purple\",\"orange\"],\"exact\":4,\"color\":0}]"], ["status", "won"], ["updated_at", "2026-06-17 13:42:28.471720"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------
+GameTest: test_submit_guess_returns_feedback_hash
+-------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.475858"], ["updated_at", "2026-06-17 13:42:28.475858"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.7ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":1,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.479060"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------
+GameTest: test_computer_turn!_stores_detailed_per-position_result
+-----------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.483182"], ["updated_at", "2026-06-17 13:42:28.483182"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.1ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.485490"], ["updated_at", "2026-06-17 13:42:28.485490"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"orange\",\"red\",\"red\",\"yellow\"],\"exact\":1,\"color\":1,\"result\":[\"miss\",\"color\",\"miss\",\"exact\"]}]"], ["updated_at", "2026-06-17 13:42:28.487240"], ["id", 980190964]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------
+GameTest: test_status_becomes_lost_after_12_wrong_guesses
+---------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.508510"], ["updated_at", "2026-06-17 13:42:28.508510"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "secret_code" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["secret_code", "[FILTERED]"], ["updated_at", "2026-06-17 13:42:28.512227"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.516286"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.517970"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.519106"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.519669"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.520087"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.520612"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.521425"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.524288"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.529571"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.534802"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["updated_at", "2026-06-17 13:42:28.538819"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "status" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0},{\"pegs\":[\"red\",\"red\",\"red\",\"red\"],\"exact\":0,\"color\":0}]"], ["status", "lost"], ["updated_at", "2026-06-17 13:42:28.539505"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------------
+GameTest: test_guesser_game_auto-generates_a_valid_secret_code
+--------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.543117"], ["updated_at", "2026-06-17 13:42:28.543117"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+GameTest: test_starts_with_no_guesses
+-------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.6ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.547836"], ["updated_at", "2026-06-17 13:42:28.547836"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------
+GamesControllerTest: test_PATCH_/games/:id_with_invalid_guess_re-renders_board
+------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.5ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.586114"], ["updated_at", "2026-06-17 13:42:28.586114"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/games/980190963" for 127.0.0.1 at 2026-06-17 19:27:28 +0545
+Processing by GamesController#update as HTML
+  Parameters: {"guess" => {"peg_0" => "notacolor", "peg_1" => "green", "peg_2" => "blue", "peg_3" => "yellow"}, "id" => "980190963"}
+  [1m[36mGame Load (1.6ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering games/show.html.erb within layouts/application
+  Rendered games/show.html.erb within layouts/application (Duration: 3.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.4ms | GC: 0.0ms)
+Completed 422 Unprocessable Content in 46ms (Views: 23.5ms | ActiveRecord: 1.6ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+GamesControllerTest: test_POST_/games_with_role=setter_and_valid_code_creates_a_game
+------------------------------------------------------------------------------------
+  [1m[36mGame Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+Started POST "/games" for 127.0.0.1 at 2026-06-17 19:27:28 +0545
+Processing by GamesController#create as HTML
+  Parameters: {"role" => "setter", "secret" => "[FILTERED]"}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.779196"], ["updated_at", "2026-06-17 13:42:28.779196"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/games/980190963
+Completed 302 Found in 13ms (ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mGame Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" ORDER BY "games"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mCACHE Game Load (0.3ms)[0m  [1m[34mSELECT "games".* FROM "games" ORDER BY "games"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mCACHE Game Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" ORDER BY "games"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------
+GamesControllerTest: test_GET_/games/new_returns_200
+----------------------------------------------------
+Started GET "/games/new" for 127.0.0.1 at 2026-06-17 19:27:28 +0545
+Processing by GamesController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering games/new.html.erb within layouts/application
+  Rendered games/new.html.erb within layouts/application (Duration: 5.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.9ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 6.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------
+GamesControllerTest: test_GET_/games/:id_returns_200
+----------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.813103"], ["updated_at", "2026-06-17 13:42:28.813103"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/games/980190963" for 127.0.0.1 at 2026-06-17 19:27:28 +0545
+Processing by GamesController#show as HTML
+  Parameters: {"id" => "980190963"}
+  [1m[36mGame Load (0.2ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering games/show.html.erb within layouts/application
+  Rendered games/show.html.erb within layouts/application (Duration: 1.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.8ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 2.0ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------
+GamesControllerTest: test_PATCH_/games/:id_on_setter_game_triggers_computer_guess
+---------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.819143"], ["updated_at", "2026-06-17 13:42:28.819143"], ["role", "setter"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/games/980190963" for 127.0.0.1 at 2026-06-17 19:27:28 +0545
+Processing by GamesController#update as HTML
+  Parameters: {"id" => "980190963"}
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.3ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"yellow\",\"green\",\"yellow\",\"purple\"],\"exact\":1,\"color\":1,\"result\":[\"color\",\"exact\",\"miss\",\"miss\"]}]"], ["updated_at", "2026-06-17 13:42:28.823966"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/games/980190963
+Completed 302 Found in 6ms (ActiveRecord: 0.4ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------------------------
+GamesControllerTest: test_PATCH_/games/:id_with_valid_guess_redirects_back_to_board
+-----------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.828795"], ["updated_at", "2026-06-17 13:42:28.828795"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/games/980190963" for 127.0.0.1 at 2026-06-17 19:27:28 +0545
+Processing by GamesController#update as HTML
+  Parameters: {"guess" => {"peg_0" => "red", "peg_1" => "green", "peg_2" => "blue", "peg_3" => "yellow"}, "id" => "980190963"}
+  [1m[36mGame Load (0.0ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Update (0.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = ?, "updated_at" = ? WHERE "games"."id" = ?[0m  [["guesses", "[{\"pegs\":[\"red\",\"green\",\"blue\",\"yellow\"],\"exact\":1,\"color\":1}]"], ["updated_at", "2026-06-17 13:42:28.830859"], ["id", 980190963]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/games/980190963
+Completed 302 Found in 1ms (ActiveRecord: 0.2ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mGame Load (0.0ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = ? LIMIT ?[0m  [["id", 980190963], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------------------------------------
+GamesControllerTest: test_POST_/games_with_role=setter_and_invalid_code_redirects_back_to_new
+---------------------------------------------------------------------------------------------
+  [1m[36mGame Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+Started POST "/games" for 127.0.0.1 at 2026-06-17 19:27:28 +0545
+Processing by GamesController#create as HTML
+  Parameters: {"role" => "setter", "secret" => "[FILTERED]"}
+Redirected to http://www.example.com/games/new
+Completed 302 Found in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mCACHE Game Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------------------------
+GamesControllerTest: test_POST_/games_with_role=guesser_creates_a_game_and_redirects
+------------------------------------------------------------------------------------
+  [1m[36mGame Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+Started POST "/games" for 127.0.0.1 at 2026-06-17 19:27:28 +0545
+Processing by GamesController#create as HTML
+  Parameters: {"role" => "guesser"}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mGame Create (0.2ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at", "role") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["secret_code", "[FILTERED]"], ["guesses", "[]"], ["status", "playing"], ["created_at", "2026-06-17 13:42:28.837480"], ["updated_at", "2026-06-17 13:42:28.837480"], ["role", "guesser"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/games/980190963
+Completed 302 Found in 1ms (ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mGame Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "games"[0m
+  [1m[36mGame Load (0.0ms)[0m  [1m[34mSELECT "games".* FROM "games" ORDER BY "games"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mCACHE Game Load (0.0ms)[0m  [1m[34mSELECT "games".* FROM "games" ORDER BY "games"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------
+CodeTest: test_score_detailed:_all_miss
+---------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------
+CodeTest: test_no_double_counting_when_secret_has_duplicates
+------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------------------
+CodeTest: test_round-trips_through_string_serialization
+-------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+CodeTest: test_mix_of_exact_and_color
+-------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------
+CodeTest: test_valid_when_4_known_colors
+----------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------
+CodeTest: test_no_double_counting_of_color_matches
+--------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------
+CodeTest: test_all_four_exact
+-----------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------
+CodeTest: test_valid_with_duplicate_colors
+------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------------
+CodeTest: test_score_detailed_result_counts_match_aggregate_score
+-----------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------
+CodeTest: test_zero_exact,_zero_color
+-------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------
+CodeTest: test_score_detailed:_all_exact
+----------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------
+CodeTest: test_one_color_match,_no_exact
+----------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------
+CodeTest: test_one_exact_match
+------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------
+CodeTest: test_invalid_when_fewer_than_4_pegs
+---------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-------------------------------------------
+CodeTest: test_random_produces_a_valid_code
+-------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------
+CodeTest: test_invalid_when_unknown_color_name
+----------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+--------------------------------------------------------
+CodeTest: test_score_detailed:_mix_of_exact,_color,_miss
+--------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+---------------------------------------------------------------
+ComputerPlayerTest: test_subsequent_guess_is_still_a_valid_code
+---------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+-----------------------------------------------------------
+ComputerPlayerTest: test_carries_color-match_colors_forward
+-----------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+------------------------------------------------------------------
+ComputerPlayerTest: test_locks_exact_positions_from_previous_guess
+------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+----------------------------------------------------
+ComputerPlayerTest: test_first_guess_is_a_valid_code
+----------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m

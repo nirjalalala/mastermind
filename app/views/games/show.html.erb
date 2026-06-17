@@ -1,43 +1,69 @@
-<%# show.html.erb — the game board. @game is set by GamesController#show and #update. %>
+<%# show.html.erb — The game board. Adapts based on @game.role. %>
 
 <h1>Mastermind</h1>
 
-<%# flash[:alert] is a one-time message set by the controller on bad input. %>
 <% if flash[:alert] %>
   <div class="alert"><%= flash[:alert] %></div>
 <% end %>
 
-<%# Show win/lose banners when the game is over. %>
+<%# ====== GAME OVER BANNERS ====== %>
 <% if @game.won? %>
-  <div class="banner-won">
-    <strong>You cracked the code!</strong>
-    Solved in <%= @game.guesses.length %> <%= "guess".pluralize(@game.guesses.length) %>.
-  </div>
+  <% if @game.guesser? %>
+    <div class="banner-won">
+      <strong>You cracked the code!</strong>
+      Solved in <%= @game.guesses.length %> <%= "guess".pluralize(@game.guesses.length) %>.
+    </div>
+  <% else %>
+    <div class="banner-lost">
+      <strong>The computer cracked your code!</strong>
+      It took <%= @game.guesses.length %> <%= "guess".pluralize(@game.guesses.length) %>.
+    </div>
+  <% end %>
 <% elsif @game.lost? %>
-  <div class="banner-lost">
-    <strong>Game over.</strong>
-    The secret was:
-    <% @game.secret.pegs.each do |color| %>
-      <span class="peg peg-<%= color %>" title="<%= color %>"></span>
-    <% end %>
-  </div>
+  <% if @game.guesser? %>
+    <div class="banner-lost">
+      <strong>Game over.</strong> The secret was:
+      <% @game.secret.pegs.each do |color| %>
+        <span class="peg peg-<%= color %>" title="<%= color %>"></span>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="banner-won">
+      <strong>The computer gave up!</strong>
+      Your code held for all 12 turns. Your secret was:
+      <% @game.secret.pegs.each do |color| %>
+        <span class="peg peg-<%= color %>" title="<%= color %>"></span>
+      <% end %>
+    </div>
+  <% end %>
 <% else %>
-  <p>Turns left: <strong><%= @game.turns_left %></strong></p>
+  <p>
+    <strong>Role:</strong>
+    <%= @game.guesser? ? "You are guessing" : "Computer is guessing" %> &mdash;
+    Turns left: <strong><%= @game.turns_left %></strong>
+  </p>
 <% end %>
 
-<h2>Your guesses</h2>
+<%# ====== GUESS HISTORY BOARD ====== %>
+<h2><%= @game.guesser? ? "Your guesses" : "Computer's guesses" %></h2>
 
 <% if @game.guesses.empty? %>
-  <p>No guesses yet. Make your first guess below!</p>
+  <p>No guesses yet.</p>
 <% end %>
 
-<%# Each entry in @game.guesses is: { "pegs" => [...], "exact" => n, "color" => n } %>
 <% @game.guesses.each_with_index do |guess, i| %>
   <div class="guess-row">
     <span><%= i + 1 %>.</span>
 
-    <% guess["pegs"].each do |color| %>
-      <span class="peg peg-<%= color %>" title="<%= color %>"></span>
+    <% guess["pegs"].each_with_index do |color, pos| %>
+      <% if @game.setter? && guess["result"] %>
+        <%# For computer guesses we show per-position detail using a CSS border trick:
+            a thick green border = exact, dashed = color match, none = miss. %>
+        <span class="peg peg-<%= color %> result-<%= guess["result"][pos] %>"
+              title="<%= color %> — <%= guess["result"][pos] %>"></span>
+      <% else %>
+        <span class="peg peg-<%= color %>" title="<%= color %>"></span>
+      <% end %>
     <% end %>
 
     <span class="feedback">
@@ -48,26 +74,34 @@
   </div>
 <% end %>
 
-<%# Guess form — only shown while the game is still in play. %>
+<%# ====== ACTION AREA (only while game is playing) ====== %>
 <% if @game.playing? %>
-  <div class="guess-form">
-    <h2>Your guess</h2>
-
-    <%# form_with model: @game infers the URL (/games/:id) and HTTP method (PATCH)
-        from the object automatically. local: true gives a plain form submission
-        (no Turbo/Ajax) which is easier to reason about while learning. %>
-    <%= form_with model: @game, local: true do |f| %>
-      <% Code::LENGTH.times do |i| %>
-        <%# Each dropdown is named guess[peg_0] etc. params[:guess] in the controller
-            gives us the whole hash at once. %>
-        <%= f.select "guess[peg_#{i}]",
-              Code::COLORS,
-              { prompt: "Peg #{i + 1}" },
-              { name: "guess[peg_#{i}]", id: "peg_#{i}" } %>
+  <% if @game.guesser? %>
+    <%# Human submits a guess via dropdowns. %>
+    <div class="guess-form">
+      <h2>Your guess</h2>
+      <%= form_with model: @game, local: true do |f| %>
+        <% Code::LENGTH.times do |i| %>
+          <%= f.select "guess[peg_#{i}]",
+                Code::COLORS,
+                { prompt: "Peg #{i + 1}" },
+                { name: "guess[peg_#{i}]", id: "peg_#{i}" } %>
+        <% end %>
+        <%= f.submit "Submit Guess" %>
       <% end %>
-      <%= f.submit "Submit Guess" %>
-    <% end %>
-  </div>
+    </div>
+
+  <% else %>
+    <%# Setter role: the computer makes the next guess. %>
+    <%# button_to POSTes a PATCH (with _method override) to /games/:id. %>
+    <div class="guess-form">
+      <h2>Computer's turn</h2>
+      <p>Click to have the computer make its next guess.</p>
+      <%= button_to "Computer Guesses", @game,
+            method: :patch,
+            class: "button" %>
+    </div>
+  <% end %>
 <% end %>
 
 <%= link_to "New Game", new_game_path, class: "button" %>

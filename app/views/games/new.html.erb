@@ -1,15 +1,46 @@
-<%# new.html.erb — the landing page. %>
-<%# The user just clicks "New Game"; the computer will pick the secret code. %>
+<%# new.html.erb — Role selection page. %>
+<%# Two separate forms: one for each role. No JavaScript needed. %>
 
 <h1>Mastermind</h1>
-<p>
-  The computer has chosen a secret code of <strong>4 colored pegs</strong>.<br>
-  You have <strong>12 turns</strong> to guess it.<br>
-  After each guess you'll be told how many pegs are exactly right,
-  and how many are the right color but in the wrong position.
-</p>
 
-<%# button_to generates a <form> that POSTs to /games (the create action). %>
-<%# We use a form — not a plain link — because creating a game changes server state. %>
-<%# HTTP convention: GET = read only, POST = create something new. %>
-<%= button_to "Start New Game", games_path, method: :post, class: "button" %>
+<% if flash[:alert] %>
+  <div class="alert"><%= flash[:alert] %></div>
+<% end %>
+
+<%# --- Role: Human guesses, computer sets the code --- %>
+<div class="role-card">
+  <h2>I'll guess</h2>
+  <p>The computer picks a secret 4-peg code. You have 12 turns to crack it.</p>
+
+  <%# button_to is a helper that wraps a single button inside a <form>.
+      It POSTs to games_path (/games) with the hidden field role=guesser. %>
+  <%= button_to "Start — I'll Guess", games_path,
+        params: { role: "guesser" },
+        method: :post,
+        class: "button" %>
+</div>
+
+<hr>
+
+<%# --- Role: Human sets the code, computer guesses --- %>
+<div class="role-card">
+  <h2>I'll set the code</h2>
+  <p>You choose a 4-peg secret. The computer will try to guess it in 12 turns.</p>
+
+  <%# form_with url: builds a form pointing at a specific URL rather than a model.
+      We use it here because we're creating a new game (no existing object yet). %>
+  <%= form_with url: games_path, method: :post, local: true do |f| %>
+    <%= f.hidden_field :role, value: "setter" %>
+
+    <div class="guess-form">
+      <p><strong>Your secret code:</strong></p>
+      <% Code::LENGTH.times do |i| %>
+        <%= f.select "secret[peg_#{i}]",
+              Code::COLORS,
+              { prompt: "Peg #{i + 1}" },
+              { name: "secret[peg_#{i}]", id: "secret_peg_#{i}" } %>
+      <% end %>
+      <%= f.submit "Start — Computer Guesses" %>
+    </div>
+  <% end %>
+</div>

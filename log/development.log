@@ -9,3 +9,154 @@ Migrating to CreateGames (20260617130746)
   [1m[36mActiveRecord::SchemaMigration Create (0.5ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260617130746') RETURNING "version" /*application='Mastermind'*/[0m
   [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Mastermind'*/[0m
   [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Mastermind'*/[0m
+Started GET "/" for 127.0.0.1 at 2026-06-17 19:14:58 +0545
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Mastermind'*/[0m
+Processing by GamesController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering games/new.html.erb within layouts/application
+  Rendered games/new.html.erb within layouts/application (Duration: 2.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.9ms | GC: 0.0ms)
+Completed 200 OK in 40ms (Views: 18.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/games" for 127.0.0.1 at 2026-06-17 19:15:07 +0545
+Processing by GamesController#create as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]"}
+  [1m[36mTRANSACTION (2.4ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:19:in 'GamesController#create'
+  [1m[36mGame Create (6.9ms)[0m  [1m[32mINSERT INTO "games" ("secret_code", "guesses", "status", "created_at", "updated_at") VALUES ('red,purple,orange,green', '[]', 'playing', '2026-06-17 13:30:07.820988', '2026-06-17 13:30:07.820988') RETURNING "id" /*action='create',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:19:in 'GamesController#create'
+  [1m[36mTRANSACTION (4.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:19:in 'GamesController#create'
+Redirected to http://127.0.0.1:3000/games/1
+Completed 302 Found in 56ms (ActiveRecord: 15.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/games/1" for 127.0.0.1 at 2026-06-17 19:15:07 +0545
+Processing by GamesController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mGame Load (1.0ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = 1 LIMIT 1 /*action='show',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:30:in 'GamesController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering games/show.html.erb within layouts/application
+  Rendered games/show.html.erb within layouts/application (Duration: 11.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.9ms | GC: 0.0ms)
+Completed 200 OK in 28ms (Views: 13.4ms | ActiveRecord: 1.0ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started PATCH "/games/1" for 127.0.0.1 at 2026-06-17 19:15:20 +0545
+Processing by GamesController#update as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "guess" => {"peg_0" => "red", "peg_1" => "green", "peg_2" => "orange", "peg_3" => "blue"}, "commit" => "Submit Guess", "id" => "1"}
+  [1m[36mGame Load (0.7ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = 1 LIMIT 1 /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:36:in 'GamesController#update'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+  [1m[36mGame Update (1.1ms)[0m  [1m[33mUPDATE "games" SET "guesses" = '[{"pegs":["red","green","orange","blue"],"exact":2,"color":1}]', "updated_at" = '2026-06-17 13:30:20.906310' WHERE "games"."id" = 1 /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+Redirected to http://127.0.0.1:3000/games/1
+Completed 302 Found in 49ms (ActiveRecord: 1.9ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/games/1" for 127.0.0.1 at 2026-06-17 19:15:20 +0545
+Processing by GamesController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = 1 LIMIT 1 /*action='show',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:30:in 'GamesController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering games/show.html.erb within layouts/application
+  Rendered games/show.html.erb within layouts/application (Duration: 3.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.1ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 6.0ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started PATCH "/games/1" for 127.0.0.1 at 2026-06-17 19:15:55 +0545
+Processing by GamesController#update as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "guess" => {"peg_0" => "red", "peg_1" => "blue", "peg_2" => "orange", "peg_3" => "purple"}, "commit" => "Submit Guess", "id" => "1"}
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = 1 LIMIT 1 /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:36:in 'GamesController#update'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+  [1m[36mGame Update (0.7ms)[0m  [1m[33mUPDATE "games" SET "guesses" = '[{"pegs":["red","green","orange","blue"],"exact":2,"color":1},{"pegs":["red","blue","orange","purple"],"exact":2,"color":1}]', "updated_at" = '2026-06-17 13:30:55.983708' WHERE "games"."id" = 1 /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+Redirected to http://127.0.0.1:3000/games/1
+Completed 302 Found in 19ms (ActiveRecord: 0.8ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/games/1" for 127.0.0.1 at 2026-06-17 19:15:56 +0545
+Processing by GamesController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = 1 LIMIT 1 /*action='show',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:30:in 'GamesController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering games/show.html.erb within layouts/application
+  Rendered games/show.html.erb within layouts/application (Duration: 3.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.8ms | GC: 0.0ms)
+Completed 200 OK in 19ms (Views: 5.1ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started PATCH "/games/1" for 127.0.0.1 at 2026-06-17 19:16:19 +0545
+Processing by GamesController#update as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "guess" => {"peg_0" => "yellow", "peg_1" => "orange", "peg_2" => "blue", "peg_3" => "green"}, "commit" => "Submit Guess", "id" => "1"}
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = 1 LIMIT 1 /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:36:in 'GamesController#update'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+  [1m[36mGame Update (0.7ms)[0m  [1m[33mUPDATE "games" SET "guesses" = '[{"pegs":["red","green","orange","blue"],"exact":2,"color":1},{"pegs":["red","blue","orange","purple"],"exact":2,"color":1},{"pegs":["yellow","orange","blue","green"],"exact":1,"color":1}]', "updated_at" = '2026-06-17 13:31:19.264806' WHERE "games"."id" = 1 /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+Redirected to http://127.0.0.1:3000/games/1
+Completed 302 Found in 11ms (ActiveRecord: 0.8ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/games/1" for 127.0.0.1 at 2026-06-17 19:16:19 +0545
+Processing by GamesController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mGame Load (0.8ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = 1 LIMIT 1 /*action='show',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:30:in 'GamesController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering games/show.html.erb within layouts/application
+  Rendered games/show.html.erb within layouts/application (Duration: 4.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.6ms | GC: 0.0ms)
+Completed 200 OK in 19ms (Views: 9.2ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started PATCH "/games/1" for 127.0.0.1 at 2026-06-17 19:17:09 +0545
+Processing by GamesController#update as HTML
+  Parameters: {"authenticity_token" => "[FILTERED]", "guess" => {"peg_0" => "red", "peg_1" => "purple", "peg_2" => "orange", "peg_3" => "green"}, "commit" => "Submit Guess", "id" => "1"}
+  [1m[36mGame Load (0.1ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = 1 LIMIT 1 /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:36:in 'GamesController#update'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+  [1m[36mGame Update (0.7ms)[0m  [1m[33mUPDATE "games" SET "guesses" = '[{"pegs":["red","green","orange","blue"],"exact":2,"color":1},{"pegs":["red","blue","orange","purple"],"exact":2,"color":1},{"pegs":["yellow","orange","blue","green"],"exact":1,"color":1},{"pegs":["red","purple","orange","green"],"exact":4,"color":0}]', "status" = 'won', "updated_at" = '2026-06-17 13:32:09.544850' WHERE "games"."id" = 1 /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='update',application='Mastermind',controller='games'*/[0m
+  ↳ app/models/game.rb:62:in 'Game#submit_guess'
+Redirected to http://127.0.0.1:3000/games/1
+Completed 302 Found in 14ms (ActiveRecord: 0.9ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/games/1" for 127.0.0.1 at 2026-06-17 19:17:09 +0545
+Processing by GamesController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mGame Load (0.2ms)[0m  [1m[34mSELECT "games".* FROM "games" WHERE "games"."id" = 1 LIMIT 1 /*action='show',application='Mastermind',controller='games'*/[0m
+  ↳ app/controllers/games_controller.rb:30:in 'GamesController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering games/show.html.erb within layouts/application
+  Rendered games/show.html.erb within layouts/application (Duration: 4.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.8ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 5.7ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.6ms)
+
+
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Mastermind'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Mastermind'*/[0m
+Migrating to AddRoleToGames (20260617133619)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Mastermind'*/[0m
+  [1m[35m (2.6ms)[0m  [1m[35mALTER TABLE "games" ADD "role" varchar DEFAULT 'guesser' NOT NULL /*application='Mastermind'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260617133619') RETURNING "version" /*application='Mastermind'*/[0m
+  [1m[36mTRANSACTION (3.7ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Mastermind'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Mastermind'*/[0m

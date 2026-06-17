@@ -98,4 +98,39 @@ class CodeTest < ActiveSupport::TestCase
     restored = Code.from_s(original.to_s)
     assert_equal original.pegs, restored.pegs
   end
+
+  # --- score_detailed ---
+
+  test "score_detailed: all exact" do
+    secret = Code.new(%w[red green blue yellow])
+    guess  = Code.new(%w[red green blue yellow])
+    assert_equal [:exact, :exact, :exact, :exact], secret.score_detailed(guess)
+  end
+
+  test "score_detailed: all miss" do
+    secret = Code.new(%w[red red red red])
+    guess  = Code.new(%w[blue blue blue blue])
+    assert_equal [:miss, :miss, :miss, :miss], secret.score_detailed(guess)
+  end
+
+  test "score_detailed: mix of exact, color, miss" do
+    secret = Code.new(%w[red green blue yellow])
+    guess  = Code.new(%w[red blue orange green])
+    # pos 0: red == red  → :exact
+    # pos 1: green vs blue — blue is in secret at pos 2 → :color
+    # pos 2: blue vs orange — orange not in remaining secret → :miss
+    # pos 3: yellow vs green — green is in secret (pos 1, unmatched) → :color
+    assert_equal [:exact, :color, :miss, :color], secret.score_detailed(guess)
+  end
+
+  test "score_detailed result counts match aggregate score" do
+    # Whatever score_detailed returns, the count of :exact/:color
+    # must equal what score() returns for the same pair.
+    secret = Code.new(%w[red green blue yellow])
+    guess  = Code.new(%w[blue red yellow green])
+    detail = secret.score_detailed(guess)
+    agg    = secret.score(guess)
+    assert_equal agg[:exact], detail.count(:exact)
+    assert_equal agg[:color], detail.count(:color)
+  end
 end

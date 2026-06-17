@@ -10,12 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_17_130746) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_17_133619) do
   create_table "games", force: :cascade do |t|
     t.string "secret_code"
     t.text "guesses"
     t.string "status"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "role", default: "guesser", null: false
   end
 end
