@@ -1,0 +1,73 @@
+<%# show.html.erb — the game board. @game is set by GamesController#show and #update. %>
+
+<h1>Mastermind</h1>
+
+<%# flash[:alert] is a one-time message set by the controller on bad input. %>
+<% if flash[:alert] %>
+  <div class="alert"><%= flash[:alert] %></div>
+<% end %>
+
+<%# Show win/lose banners when the game is over. %>
+<% if @game.won? %>
+  <div class="banner-won">
+    <strong>You cracked the code!</strong>
+    Solved in <%= @game.guesses.length %> <%= "guess".pluralize(@game.guesses.length) %>.
+  </div>
+<% elsif @game.lost? %>
+  <div class="banner-lost">
+    <strong>Game over.</strong>
+    The secret was:
+    <% @game.secret.pegs.each do |color| %>
+      <span class="peg peg-<%= color %>" title="<%= color %>"></span>
+    <% end %>
+  </div>
+<% else %>
+  <p>Turns left: <strong><%= @game.turns_left %></strong></p>
+<% end %>
+
+<h2>Your guesses</h2>
+
+<% if @game.guesses.empty? %>
+  <p>No guesses yet. Make your first guess below!</p>
+<% end %>
+
+<%# Each entry in @game.guesses is: { "pegs" => [...], "exact" => n, "color" => n } %>
+<% @game.guesses.each_with_index do |guess, i| %>
+  <div class="guess-row">
+    <span><%= i + 1 %>.</span>
+
+    <% guess["pegs"].each do |color| %>
+      <span class="peg peg-<%= color %>" title="<%= color %>"></span>
+    <% end %>
+
+    <span class="feedback">
+      <span class="exact">&#11044; <%= guess["exact"] %> exact</span>
+      &nbsp;
+      <span class="color">&#9711; <%= guess["color"] %> color</span>
+    </span>
+  </div>
+<% end %>
+
+<%# Guess form — only shown while the game is still in play. %>
+<% if @game.playing? %>
+  <div class="guess-form">
+    <h2>Your guess</h2>
+
+    <%# form_with model: @game infers the URL (/games/:id) and HTTP method (PATCH)
+        from the object automatically. local: true gives a plain form submission
+        (no Turbo/Ajax) which is easier to reason about while learning. %>
+    <%= form_with model: @game, local: true do |f| %>
+      <% Code::LENGTH.times do |i| %>
+        <%# Each dropdown is named guess[peg_0] etc. params[:guess] in the controller
+            gives us the whole hash at once. %>
+        <%= f.select "guess[peg_#{i}]",
+              Code::COLORS,
+              { prompt: "Peg #{i + 1}" },
+              { name: "guess[peg_#{i}]", id: "peg_#{i}" } %>
+      <% end %>
+      <%= f.submit "Submit Guess" %>
+    <% end %>
+  </div>
+<% end %>
+
+<%= link_to "New Game", new_game_path, class: "button" %>

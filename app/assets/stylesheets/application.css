@@ -1,0 +1,104 @@
+/*
+ * application.css — global styles for Mastermind.
+ * Rails (via Propshaft) automatically serves every file in app/assets/stylesheets/.
+ */
+
+body {
+  font-family: sans-serif;
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  background: #f8f4ef;
+  color: #222;
+}
+
+h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+h2 { font-size: 1.25rem; margin-top: 2rem; }
+
+/* --- Color peg circles --- */
+.peg {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,0,0,0.2);
+  margin: 2px;
+  vertical-align: middle;
+}
+.peg-red    { background: #e74c3c; }
+.peg-green  { background: #2ecc71; }
+.peg-blue   { background: #3498db; }
+.peg-yellow { background: #f1c40f; }
+.peg-orange { background: #e67e22; }
+.peg-purple { background: #9b59b6; }
+
+/* --- Guess rows --- */
+.guess-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background: #fff;
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+  border: 1px solid #ddd;
+}
+.feedback {
+  font-size: 0.9rem;
+  color: #555;
+  min-width: 140px;
+}
+.feedback .exact { color: #222; font-weight: bold; }
+.feedback .color { color: #888; }
+
+/* --- Guess form --- */
+.guess-form {
+  margin-top: 1.5rem;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+.guess-form select {
+  padding: 0.35rem 0.5rem;
+  margin: 0.25rem;
+  border-radius: 4px;
+  border: 1px solid #aaa;
+  font-size: 1rem;
+}
+.guess-form button {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1.5rem;
+  background: #3498db;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.guess-form button:hover { background: #2980b9; }
+
+/* --- Flash messages --- */
+.alert {
+  background: #fde8e8;
+  color: #a00;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+/* --- Game-over banners --- */
+.banner-won  { background: #d4edda; color: #155724; padding: 1rem; border-radius: 6px; margin-bottom: 1rem; }
+.banner-lost { background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 6px; margin-bottom: 1rem; }
+
+a.button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1.5rem;
+  background: #3498db;
+  color: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+}
+a.button:hover { background: #2980b9; }

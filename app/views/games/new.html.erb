@@ -1,0 +1,15 @@
+<%# new.html.erb — the landing page. %>
+<%# The user just clicks "New Game"; the computer will pick the secret code. %>
+
+<h1>Mastermind</h1>
+<p>
+  The computer has chosen a secret code of <strong>4 colored pegs</strong>.<br>
+  You have <strong>12 turns</strong> to guess it.<br>
+  After each guess you'll be told how many pegs are exactly right,
+  and how many are the right color but in the wrong position.
+</p>
+
+<%# button_to generates a <form> that POSTs to /games (the create action). %>
+<%# We use a form — not a plain link — because creating a game changes server state. %>
+<%# HTTP convention: GET = read only, POST = create something new. %>
+<%= button_to "Start New Game", games_path, method: :post, class: "button" %>
