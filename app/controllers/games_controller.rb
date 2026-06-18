@@ -18,7 +18,7 @@ class GamesController < ApplicationController
       .where(status: "won", role: "guesser")
       .where.not(user_id: nil)
       .includes(:user)
-      .order("json_array_length(guesses) ASC")
+      .order("json_array_length(guesses::json) ASC")
       .limit(20)
   end
 
