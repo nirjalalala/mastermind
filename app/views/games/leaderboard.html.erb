@@ -1,0 +1,37 @@
+<div class="page">
+  <div class="game-header">
+    <h1>Leaderboard</h1>
+    <p class="subtitle">Fastest wins in guesser mode. Fewest turns wins.</p>
+  </div>
+
+  <% if @top_games.any? %>
+    <div class="card">
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th class="lb-rank">#</th>
+            <th>Player</th>
+            <th class="lb-turns">Turns</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @top_games.each_with_index do |game, i| %>
+            <tr class="lb-row <%= 'lb-me' if Current.user && game.user == Current.user %>">
+              <td class="lb-rank"><%= i + 1 %></td>
+              <td class="lb-player"><%= game.user.username %></td>
+              <td class="lb-turns"><%= game.guesses.length %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="card" style="text-align: center; color: #4b5563; padding: 2rem;">
+      No wins recorded yet. Play a game to get on the board!
+    </div>
+  <% end %>
+
+  <div class="footer-actions">
+    <%= link_to "Play a game", new_game_path, class: "btn btn-primary" %>
+  </div>
+</div>

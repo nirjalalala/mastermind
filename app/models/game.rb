@@ -10,6 +10,10 @@
 class Game < ApplicationRecord
   MAX_TURNS = 12
 
+  # optional: true — guests can play without an account.
+  # When a logged-in user creates a game, user_id is set in the controller.
+  belongs_to :user, optional: true
+
   serialize :guesses, coder: JSON, default: []
 
   validates :secret_code, presence: true

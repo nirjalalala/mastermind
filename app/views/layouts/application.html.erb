@@ -10,18 +10,43 @@
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
   </head>
 
   <body>
+    <nav class="site-nav">
+      <div class="site-nav-inner">
+        <%= link_to "Mastermind", root_path, class: "nav-brand" %>
+
+        <div class="nav-links">
+          <%= link_to "Leaderboard", leaderboard_path, class: "nav-link" %>
+
+          <% if authenticated? %>
+            <span class="nav-username"><%= Current.user.username %></span>
+            <%= button_to "Sign out", session_path, method: :delete, class: "btn btn-sm btn-secondary" %>
+          <% else %>
+            <%= link_to "Sign in", new_session_path, class: "btn btn-sm btn-secondary" %>
+            <%= link_to "Register", register_path, class: "btn btn-sm btn-primary" %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <% if flash[:alert] %>
+      <div class="page" style="padding-bottom: 0">
+        <div class="flash-alert"><%= flash[:alert] %></div>
+      </div>
+    <% end %>
+    <% if flash[:notice] %>
+      <div class="page" style="padding-bottom: 0">
+        <div class="flash-notice"><%= flash[:notice] %></div>
+      </div>
+    <% end %>
+
     <%= yield %>
   </body>
 </html>

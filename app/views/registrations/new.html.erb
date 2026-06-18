@@ -1,0 +1,63 @@
+<div class="page">
+  <div class="game-header">
+    <h1>Create account</h1>
+    <p class="subtitle">Join the leaderboard and track your wins.</p>
+  </div>
+
+  <div class="auth-card">
+    <%= form_with model: @user, url: register_path do |form| %>
+      <% if @user.errors.any? %>
+        <div class="flash-alert">
+          <% @user.errors.full_messages.each do |msg| %>
+            <div><%= msg %></div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <%= form.label :username, "Username" %>
+        <%= form.text_field :username,
+              required: true,
+              autofocus: true,
+              autocomplete: "username",
+              placeholder: "your_name",
+              value: @user.username %>
+        <p class="field-hint">2–20 characters, letters/numbers/underscores only.</p>
+      </div>
+
+      <div class="field">
+        <%= form.label :email_address, "Email" %>
+        <%= form.email_field :email_address,
+              required: true,
+              autocomplete: "email",
+              placeholder: "you@example.com",
+              value: @user.email_address %>
+      </div>
+
+      <div class="field">
+        <%= form.label :password, "Password" %>
+        <%= form.password_field :password,
+              required: true,
+              autocomplete: "new-password",
+              placeholder: "••••••••",
+              minlength: 12,
+              maxlength: 72 %>
+      </div>
+
+      <div class="field">
+        <%= form.label :password_confirmation, "Confirm password" %>
+        <%= form.password_field :password_confirmation,
+              required: true,
+              autocomplete: "new-password",
+              placeholder: "••••••••" %>
+      </div>
+
+      <%= form.submit "Create account", class: "btn btn-primary btn-block" %>
+    <% end %>
+
+    <div class="auth-footer">
+      Already have an account?
+      <%= link_to "Sign in", new_session_path, class: "auth-link" %>
+    </div>
+  </div>
+</div>

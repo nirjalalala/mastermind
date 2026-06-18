@@ -1,8 +1,25 @@
 # Controllers are thin — they receive HTTP requests, call domain methods, and redirect/render.
 # No game logic lives here; all of it is in Game, Code, and ComputerPlayer.
 class GamesController < ApplicationController
+  # allow_unauthenticated_access skips the require_authentication before_action
+  # for these actions — guests can play without an account.
+  allow_unauthenticated_access only: [:new, :create, :show, :update, :leaderboard]
+
   # GET /games/new
   def new
+  end
+
+  # GET /leaderboard
+  # Shows the top 20 fastest wins. Only games tied to a user account appear here.
+  # guests' games are private and never show up in the public leaderboard.
+  def leaderboard
+    # includes(:user) avoids N+1 queries — loads all associated users in one SQL JOIN.
+    @top_games = Game
+      .where(status: "won", role: "guesser")
+      .where.not(user_id: nil)
+      .includes(:user)
+      .order("json_array_length(guesses) ASC")
+      .limit(20)
   end
 
   # POST /games
@@ -11,7 +28,6 @@ class GamesController < ApplicationController
     role = params[:role]
 
     if role == "setter"
-      # Human is setting the code — read it from the form params.
       secret_code = build_code_from_params(:secret)
 
       unless secret_code.valid?
@@ -21,10 +37,11 @@ class GamesController < ApplicationController
 
       @game = Game.new(role: "setter", secret_code: secret_code.to_s)
     else
-      # Computer sets the code — role defaults to "guesser".
       @game = Game.new(role: "guesser")
     end
 
+    # Current.user is nil for guests — the association is optional so this is fine.
+    @game.user = Current.user
     @game.save!
     redirect_to @game
   end
@@ -35,8 +52,6 @@ class GamesController < ApplicationController
   end
 
   # PATCH /games/:id
-  # For guesser role: the human submitted a guess.
-  # For setter role:  the human clicked "Make computer guess".
   def update
     @game = Game.find(params[:id])
 
@@ -45,11 +60,9 @@ class GamesController < ApplicationController
     end
 
     if @game.setter?
-      # Computer's turn — no form params needed, just advance the game.
       @game.computer_turn!
       redirect_to @game
     else
-      # Human's turn.
       guess_code = build_code_from_params(:guess)
 
       if guess_code.valid?
@@ -64,9 +77,6 @@ class GamesController < ApplicationController
 
   private
 
-  # Reads 4 color dropdowns from form params under the given key.
-  # build_code_from_params(:guess)  → reads params[:guess][:peg_0..3]
-  # build_code_from_params(:secret) → reads params[:secret][:peg_0..3]
   def build_code_from_params(key)
     pegs = (0...Code::LENGTH).map { |i| params.dig(key, "peg_#{i}").to_s.strip }
     Code.new(pegs)
