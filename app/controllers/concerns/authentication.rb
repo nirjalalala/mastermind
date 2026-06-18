@@ -2,6 +2,15 @@ module Authentication
   extend ActiveSupport::Concern
 
   included do
+    # resume_session runs on EVERY request — silently loads Current.user from
+    # the cookie if one exists, without redirecting if it doesn't.
+    # require_authentication then redirects unauthenticated users on protected actions.
+    #
+    # Separating them is critical: allow_unauthenticated_access skips only the
+    # redirect check. If resume_session lived inside require_authentication,
+    # skipping it would leave Current.user nil even for signed-in users on
+    # public actions — so e.g. game#create would never record the owner.
+    before_action :resume_session
     before_action :require_authentication
     helper_method :authenticated?
   end
@@ -14,11 +23,11 @@ module Authentication
 
   private
     def authenticated?
-      resume_session
+      Current.session.present?
     end
 
     def require_authentication
-      resume_session || request_authentication
+      Current.session || request_authentication
     end
 
     def resume_session
