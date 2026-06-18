@@ -1,107 +1,166 @@
-<%# show.html.erb — The game board. Adapts based on @game.role. %>
+<div class="page">
 
-<h1>Mastermind</h1>
+  <%# ===== HEADER ===== %>
+  <div class="game-header">
+    <h1>Mastermind</h1>
+  </div>
 
-<% if flash[:alert] %>
-  <div class="alert"><%= flash[:alert] %></div>
-<% end %>
+  <% if flash[:alert] %>
+    <div class="flash-alert"><%= flash[:alert] %></div>
+  <% end %>
 
-<%# ====== GAME OVER BANNERS ====== %>
-<% if @game.won? %>
-  <% if @game.guesser? %>
-    <div class="banner-won">
-      <strong>You cracked the code!</strong>
-      Solved in <%= @game.guesses.length %> <%= "guess".pluralize(@game.guesses.length) %>.
-    </div>
-  <% else %>
-    <div class="banner-lost">
-      <strong>The computer cracked your code!</strong>
-      It took <%= @game.guesses.length %> <%= "guess".pluralize(@game.guesses.length) %>.
+  <%# ===== GAME-OVER BANNERS ===== %>
+  <% if @game.won? %>
+    <% if @game.guesser? %>
+      <div class="banner banner-won">
+        <div class="banner-icon">&#127881;</div>
+        <div class="banner-text">
+          <h2>You cracked it!</h2>
+          <p>Solved in <%= @game.guesses.length %> <%= "guess".pluralize(@game.guesses.length) %>.</p>
+        </div>
+      </div>
+    <% else %>
+      <div class="banner banner-lost">
+        <div class="banner-icon">&#129302;</div>
+        <div class="banner-text">
+          <h2>Computer wins!</h2>
+          <p>It cracked your code in <%= @game.guesses.length %> <%= "guess".pluralize(@game.guesses.length) %>.</p>
+        </div>
+      </div>
+    <% end %>
+  <% elsif @game.lost? %>
+    <% if @game.guesser? %>
+      <div class="banner banner-lost">
+        <div class="banner-icon">&#128557;</div>
+        <div class="banner-text">
+          <h2>Game over!</h2>
+          <p>The secret code was:</p>
+          <div class="secret-pegs">
+            <% @game.secret.pegs.each do |color| %>
+              <span class="peg peg-<%= color %>" title="<%= color.capitalize %>"></span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <div class="banner banner-won">
+        <div class="banner-icon">&#129310;</div>
+        <div class="banner-text">
+          <h2>You stumped the computer!</h2>
+          <p>It couldn't guess your code in 12 turns.</p>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%# ===== STATUS BAR (while playing) ===== %>
+  <% if @game.playing? %>
+    <div class="status-bar">
+      <span class="role-tag"><%= @game.guesser? ? "Guesser" : "Setter" %></span>
+      <div class="turn-dots">
+        <% Game::MAX_TURNS.times do |i| %>
+          <span class="turn-dot <%= i < @game.guesses.length ? 'used' : 'remaining' %>"></span>
+        <% end %>
+      </div>
+      <span class="turn-counter"><strong><%= @game.turns_left %></strong> left</span>
     </div>
   <% end %>
-<% elsif @game.lost? %>
-  <% if @game.guesser? %>
-    <div class="banner-lost">
-      <strong>Game over.</strong> The secret was:
-      <% @game.secret.pegs.each do |color| %>
-        <span class="peg peg-<%= color %>" title="<%= color %>"></span>
-      <% end %>
-    </div>
-  <% else %>
-    <div class="banner-won">
-      <strong>The computer gave up!</strong>
-      Your code held for all 12 turns. Your secret was:
-      <% @game.secret.pegs.each do |color| %>
-        <span class="peg peg-<%= color %>" title="<%= color %>"></span>
-      <% end %>
-    </div>
-  <% end %>
-<% else %>
-  <p>
-    <strong>Role:</strong>
-    <%= @game.guesser? ? "You are guessing" : "Computer is guessing" %> &mdash;
-    Turns left: <strong><%= @game.turns_left %></strong>
-  </p>
-<% end %>
 
-<%# ====== GUESS HISTORY BOARD ====== %>
-<h2><%= @game.guesser? ? "Your guesses" : "Computer's guesses" %></h2>
-
-<% if @game.guesses.empty? %>
-  <p>No guesses yet.</p>
-<% end %>
-
-<% @game.guesses.each_with_index do |guess, i| %>
-  <div class="guess-row">
-    <span><%= i + 1 %>.</span>
-
-    <% guess["pegs"].each_with_index do |color, pos| %>
-      <% if @game.setter? && guess["result"] %>
-        <%# For computer guesses we show per-position detail using a CSS border trick:
-            a thick green border = exact, dashed = color match, none = miss. %>
-        <span class="peg peg-<%= color %> result-<%= guess["result"][pos] %>"
-              title="<%= color %> — <%= guess["result"][pos] %>"></span>
-      <% else %>
-        <span class="peg peg-<%= color %>" title="<%= color %>"></span>
-      <% end %>
+  <%# ===== BOARD ===== %>
+  <div class="board">
+    <% if @game.guesses.empty? %>
+      <p class="board-empty">No guesses yet.</p>
     <% end %>
 
-    <span class="feedback">
-      <span class="exact">&#11044; <%= guess["exact"] %> exact</span>
-      &nbsp;
-      <span class="color">&#9711; <%= guess["color"] %> color</span>
-    </span>
+    <% @game.guesses.each_with_index do |guess, i| %>
+      <div class="guess-row">
+        <span class="guess-number"><%= i + 1 %></span>
+
+        <%# Peg circles for this guess %>
+        <div class="guess-pegs">
+          <% guess["pegs"].each_with_index do |color, pos| %>
+            <% result_class = @game.setter? && guess["result"] ? "peg-result-#{guess["result"][pos]}" : "" %>
+            <span class="peg peg-<%= color %> <%= result_class %>"
+                  title="<%= color.capitalize %><%= @game.setter? && guess["result"] ? " — #{guess["result"][pos]}" : "" %>">
+            </span>
+          <% end %>
+        </div>
+
+        <%# Feedback: classic 2×2 mini-peg grid.
+            Fill exact slots first (white pegs), then color-match slots (ring pegs),
+            then misses — same order as the original board game. %>
+        <div class="feedback-grid">
+          <% guess["exact"].times do %>
+            <span class="mini-peg mini-peg-exact" title="Exact"></span>
+          <% end %>
+          <% guess["color"].times do %>
+            <span class="mini-peg mini-peg-color" title="Right color, wrong spot"></span>
+          <% end %>
+          <% (Code::LENGTH - guess["exact"] - guess["color"]).times do %>
+            <span class="mini-peg mini-peg-miss"></span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <%# Legend for setter mode explaining the border colours %>
+    <% if @game.setter? && @game.guesses.any? %>
+      <div class="legend">
+        <span class="legend-item">&#9646; green border = exact</span>
+        <span class="legend-item">&#9646; gold dashed = right color</span>
+        <span class="legend-item">&#9646; faded = miss</span>
+      </div>
+    <% end %>
   </div>
-<% end %>
 
-<%# ====== ACTION AREA (only while game is playing) ====== %>
-<% if @game.playing? %>
-  <% if @game.guesser? %>
-    <%# Human submits a guess via dropdowns. %>
-    <div class="guess-form">
-      <h2>Your guess</h2>
-      <%= form_with model: @game, local: true do |f| %>
-        <% Code::LENGTH.times do |i| %>
-          <%= f.select "guess[peg_#{i}]",
-                Code::COLORS,
-                { prompt: "Peg #{i + 1}" },
-                { name: "guess[peg_#{i}]", id: "peg_#{i}" } %>
+  <%# ===== ACTION AREA ===== %>
+  <% if @game.playing? %>
+    <% if @game.guesser? %>
+
+      <%# Human picks 4 pegs using the color swatch picker %>
+      <div class="guess-form-card">
+        <h2>Your guess</h2>
+        <%= form_with model: @game, local: true do |f| %>
+          <% Code::LENGTH.times do |i| %>
+            <div class="peg-picker-row">
+              <span class="peg-position-label"><%= i + 1 %></span>
+              <div class="peg-swatches">
+                <% Code::COLORS.each do |color| %>
+                  <input class="peg-radio"
+                         type="radio"
+                         name="guess[peg_<%= i %>]"
+                         id="guess_<%= i %>_<%= color %>"
+                         value="<%= color %>">
+                  <label class="peg-swatch swatch-<%= color %>"
+                         for="guess_<%= i %>_<%= color %>"
+                         title="<%= color.capitalize %>"></label>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+          <%= f.submit "Submit guess", class: "btn btn-primary", style: "margin-top: 1rem;" %>
         <% end %>
-        <%= f.submit "Submit Guess" %>
-      <% end %>
-    </div>
+      </div>
 
-  <% else %>
-    <%# Setter role: the computer makes the next guess. %>
-    <%# button_to POSTes a PATCH (with _method override) to /games/:id. %>
-    <div class="guess-form">
-      <h2>Computer's turn</h2>
-      <p>Click to have the computer make its next guess.</p>
-      <%= button_to "Computer Guesses", @game,
-            method: :patch,
-            class: "button" %>
-    </div>
+    <% else %>
+
+      <%# Computer's turn — one button triggers a guess %>
+      <div class="computer-turn-card">
+        <div>
+          <strong>Computer's turn</strong>
+          <p>Let the computer make its next guess.</p>
+        </div>
+        <%= button_to "Guess &rarr;".html_safe, @game,
+              method: :patch,
+              class: "btn btn-primary" %>
+      </div>
+
+    <% end %>
   <% end %>
-<% end %>
 
-<%= link_to "New Game", new_game_path, class: "button" %>
+  <%# ===== FOOTER ===== %>
+  <div class="footer-actions">
+    <%= link_to "New game", new_game_path, class: "btn btn-secondary btn-sm" %>
+  </div>
+
+</div>
